@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>КСИПТ - Инвентарь</title>
+    
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div id="app">
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-brand">
+                    <h1>КСИПТ</h1>
+                </div>
+                <div class="nav-menu">
+                    <a href="../index.html" class="nav-link">Главная</a>
+                    <a href="schedule.html" class="nav-link">Расписание</a>
+                    <a href="inventory.html" class="nav-link active">Инвентарь</a>
+                </div>
+            </div>
+        </nav>
+
+        <main class="container">
+            <h2>📦 Инвентарь и ответственные лица</h2>
+            
+            <div class="search-section">
+                <label for="classroom-id">ID аудитории:</label>
+                <input 
+                    type="number" 
+                    id="classroom-id" 
+                    v-model.number="classroomId"
+                    placeholder="Введите ID аудитории (например: 101)"
+                    @keyup.enter="loadFullInfo"
+                >
+                
+                <button @click="loadFullInfo" :disabled="loading" class="btn">
+                    {{ loading ? 'Загрузка...' : 'Показать информацию' }}
+                </button>
+            </div>
+
+            <div v-if="error" class="error-message">{{ error }}</div>
+
+            <div v-if="fullInfo" class="classroom-info">
+                <h3>Аудитория #{{ classroomId }}</h3>
+                
+                <div class="info-section">
+                    <h4>🛠️ Инвентарь:</h4>
+                    <div v-if="fullInfo.inventory && fullInfo.inventory.length > 0">
+                        <div v-for="item in fullInfo.inventory" :key="item.inventory_id" class="inventory-item">
+                            <strong>{{ item.item_name }}</strong>
+                            <span v-if="item.item_type">(Тип: {{ item.item_type }})</span>
+                        </div>
+                    </div>
+                    <div v-else class="info-message">
+                        Нет данных об инвентаре
+                    </div>
+                </div>
+                
+                <div class="info-section">
+                    <h4>👥 Ответственные лица:</h4>
+                    <div v-if="fullInfo.responsible_people && fullInfo.responsible_people.length > 0">
+                        <div v-for="person in fullInfo.responsible_people" :key="person.id" class="responsible-person">
+                            <div class="person-name">
+                                <strong>{{ person.last_name }} {{ person.first_name }} {{ person.middle_name }}</strong>
+                            </div>
+                            <div class="person-details">
+                                <div>📌 Должность: {{ person.position || 'не указана' }}</div>
+                                <div>📞 Телефон: {{ person.phone || 'не указан' }}</div>
+                                <div>✉️ Email: {{ person.email || 'не указан' }}</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div v-else class="info-message">
+                        Нет данных об ответственных лицах
+                    </div>
+                </div>
+            </div>
+
+            <div class="examples">
+                <h4>💡 Примеры ID аудиторий:</h4>
+                <p>Попробуйте ввести: <strong>1, 2, 3</strong> или те ID, которые есть в вашей базе</p>
+                <small>(Если данные есть в базе, они отобразятся)</small>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/inventory.js"></script>
+</body>
+</html>

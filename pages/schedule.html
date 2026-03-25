@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>КСИПТ - Расписание</title>
+    
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div id="app">
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-brand">
+                    <h1>КСИПТ</h1>
+                </div>
+                <div class="nav-menu">
+                    <a href="/index.html" class="nav-link">Главная</a>
+                    <a href="/pages/schedule.html" class="nav-link active">Расписание</a>
+                    <a href="/pages/inventory.html" class="nav-link">Инвентарь</a>
+                </div>
+            </div>
+        </nav>
+
+        <main class="container">
+            <h2>📅 Расписание занятий</h2>
+            
+            <div class="search-section">
+                <label for="group-select">Выберите группу:</label>
+                <select id="group-select" v-model="selectedGroup" @change="loadSchedule">
+                    <option value="">-- Выберите группу --</option>
+                    <option v-for="(groupId, groupName) in groups" :value="groupName">
+                        {{ groupName }}
+                    </option>
+                </select>
+                
+                <button @click="loadSchedule" :disabled="loading" class="btn">
+                    {{ loading ? 'Загрузка...' : 'Показать расписание' }}
+                </button>
+            </div>
+
+            <div v-if="error" class="error-message">{{ error }}</div>
+
+            <div v-if="schedule.length > 0" class="schedule">
+                <h3>Расписание для группы: {{ selectedGroup }}</h3>
+                <p>Всего пар: {{ totalLessons }}</p>
+                
+                <div v-for="lesson in schedule" :key="lesson.lesson_number + lesson.date" class="lesson-card">
+                    <div class="lesson-header">
+                        <span class="lesson-day">{{ lesson.day }}</span>
+                        <span class="lesson-date">{{ lesson.date }}</span>
+                        <span class="lesson-number">Пара {{ lesson.lesson_number }}</span>
+                    </div>
+                    <div class="lesson-body">
+                        <div><strong>📚 Предмет:</strong> {{ lesson.discipline }}</div>
+                        <div><strong>⏰ Время:</strong> {{ lesson.time || 'не указано' }}</div>
+                        <div><strong>📍 Место:</strong> {{ lesson.location }}</div>
+                        <div><strong>🏫 Аудитория:</strong> {{ lesson.classroom }}</div>
+                        <div><strong>👨‍🏫 Преподаватель:</strong> {{ lesson.teacher }}</div>
+                    </div>
+                </div>
+            </div>
+
+            <div v-else-if="!loading && selectedGroup" class="info-message">
+                Нет расписания для выбранной группы
+            </div>
+        </main>
+    </div>
+
+    <script src="/js/schedule.js"></script>
+</body>
+</html>
