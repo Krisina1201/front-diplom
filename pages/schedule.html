@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>КСИПТ - Расписание</title>
+    <title>КСИПТ - Расписание аудитории</title>
     
     <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
@@ -25,46 +25,59 @@
         </nav>
 
         <main class="container">
-            <h2>📅 Расписание занятий</h2>
+            <h2>📅 Расписание занятий в аудитории</h2>
             
             <div class="search-section">
-                <label for="group-select">Выберите группу:</label>
-                <select id="group-select" v-model="selectedGroup" @change="loadSchedule">
-                    <option value="">-- Выберите группу --</option>
-                    <option v-for="(groupId, groupName) in groups" :value="groupName">
-                        {{ groupName }}
-                    </option>
-                </select>
+                <label for="room-number">Номер аудитории:</label>
+                <input 
+                    type="text" 
+                    id="room-number" 
+                    v-model="roomNumber"
+                    placeholder="Введите номер аудитории (например: 101, 202, 3.35)"
+                    @keyup.enter="loadSchedule"
+                    :disabled="loading"
+                >
                 
                 <button @click="loadSchedule" :disabled="loading" class="btn">
-                    {{ loading ? 'Загрузка...' : 'Показать расписание' }}
+                    <span v-if="loading">⏳ Загрузка... (может занять до 30 секунд)</span>
+                    <span v-else>📅 Показать расписание</span>
                 </button>
+                
+                <div v-if="loading" class="loading-indicator">
+                    <div class="spinner"></div>
+                    <p>Идет поиск расписания... Обрабатываются данные групп</p>
+                </div>
             </div>
 
             <div v-if="error" class="error-message">{{ error }}</div>
 
             <div v-if="schedule.length > 0" class="schedule">
-                <h3>Расписание для группы: {{ selectedGroup }}</h3>
-                <p>Всего пар: {{ totalLessons }}</p>
+                <h3>📋 Расписание для аудитории: {{ roomNumber }}</h3>
+                <p>📅 Дата: {{ currentDate }}</p>
+                <p>📊 Всего пар на сегодня: {{ totalLessons }}</p>
                 
-                <div v-for="lesson in schedule" :key="lesson.lesson_number + lesson.date" class="lesson-card">
+                <div v-for="(lesson, index) in schedule" :key="index" class="lesson-card">
                     <div class="lesson-header">
-                        <span class="lesson-day">{{ lesson.day }}</span>
-                        <span class="lesson-date">{{ lesson.date }}</span>
-                        <span class="lesson-number">Пара {{ lesson.lesson_number }}</span>
+                        <span class="lesson-group">🎓 Группа: {{ lesson.group }}</span>
+                        <span class="lesson-time">⏰ {{ lesson.time }}</span>
                     </div>
                     <div class="lesson-body">
-                        <div><strong>📚 Предмет:</strong> {{ lesson.discipline }}</div>
-                        <div><strong>⏰ Время:</strong> {{ lesson.time || 'не указано' }}</div>
-                        <div><strong>📍 Место:</strong> {{ lesson.location }}</div>
-                        <div><strong>🏫 Аудитория:</strong> {{ lesson.classroom }}</div>
+                        <div><strong>📚 Предмет:</strong> {{ lesson.subject }}</div>
                         <div><strong>👨‍🏫 Преподаватель:</strong> {{ lesson.teacher }}</div>
+                        <div><strong>🏫 Аудитория:</strong> {{ lesson.classroom }}</div>
+                        <div><strong>🆔 ID группы:</strong> {{ lesson.group_id }}</div>
                     </div>
                 </div>
             </div>
 
-            <div v-else-if="!loading && selectedGroup" class="info-message">
-                Нет расписания для выбранной группы
+            <div v-else-if="!loading && roomNumber && !error" class="info-message">
+                📭 На сегодня нет занятий в аудитории {{ roomNumber }}
+            </div>
+
+            <div class="examples">
+                <h4>💡 Примеры номеров аудиторий:</h4>
+                <p>Попробуйте ввести: <strong>101, 202, 308, 3.35, А-408</strong></p>
+                <small>⚠️ Поиск может занять 10-30 секунд из-за обработки данных всех групп</small>
             </div>
         </main>
     </div>
