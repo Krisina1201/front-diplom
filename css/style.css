@@ -217,6 +217,55 @@ body {
     margin-bottom: 1rem;
 }
 
+/* Добавьте эти стили в конец style.css */
+.admin-link {
+    background-color: #e67e22;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.admin-link:hover {
+    background-color: #d35400;
+    transform: scale(1.05);
+}
+
+/* Стили для админ-панели */
+.inventory-header {
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #3498db;
+}
+
+.info-section {
+    margin-top: 20px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 8px;
+}
+
+.info-section h4 {
+    margin-bottom: 15px;
+    color: #2c3e50;
+}
+
+.person-name {
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+}
+
+.person-details {
+    margin-top: 5px;
+    padding-left: 15px;
+    font-size: 0.95rem;
+    color: #555;
+}
+
+.person-details div {
+    margin: 5px 0;
+}
+
 @keyframes spin {
     0% { transform: rotate(0deg); }
     100% { transform: rotate(360deg); }

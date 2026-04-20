@@ -17,9 +17,8 @@
                     <h1>КСИПТ</h1>
                 </div>
                 <div class="nav-menu">
-                    <a href="/index.html" class="nav-link">Главная</a>
-                    <a href="/pages/schedule.html" class="nav-link active">Расписание</a>
-                    <a href="/pages/inventory.html" class="nav-link">Инвентарь</a>
+                    
+			<a href="/pages/admin.html" class="nav-link admin-link" style="background-color: #e67e22; margin-left: 10px;">🔒 Админ</a>
                 </div>
             </div>
         </nav>
@@ -54,7 +53,7 @@
             <div v-if="schedule.length > 0" class="schedule">
                 <h3>📋 Расписание для аудитории: {{ roomNumber }}</h3>
                 <p>📅 Дата: {{ currentDate }}</p>
-                <p>📊 Всего пар на сегодня: {{ totalLessons }}</p>
+                <p>📊 Всего уроков на сегодня: {{ totalLessons }}</p>
                 
                 <div v-for="(lesson, index) in schedule" :key="index" class="lesson-card">
                     <div class="lesson-header">
@@ -65,7 +64,6 @@
                         <div><strong>📚 Предмет:</strong> {{ lesson.subject }}</div>
                         <div><strong>👨‍🏫 Преподаватель:</strong> {{ lesson.teacher }}</div>
                         <div><strong>🏫 Аудитория:</strong> {{ lesson.classroom }}</div>
-                        <div><strong>🆔 ID группы:</strong> {{ lesson.group_id }}</div>
                     </div>
                 </div>
             </div>
@@ -76,7 +74,7 @@
 
             <div class="examples">
                 <h4>💡 Примеры номеров аудиторий:</h4>
-                <p>Попробуйте ввести: <strong>101, 202, 308, 3.35, А-408</strong></p>
+                <p>Попробуйте ввести: <strong>1.19, 4.6, 1.1, 3.35, 2.4</strong></p>
                 <small>⚠️ Поиск может занять 10-30 секунд из-за обработки данных всех групп</small>
             </div>
         </main>
